@@ -1,0 +1,54 @@
+Windows Registry Editor Version 5.00
+
+; Define a clean ProgID (no .exe extension)
+[HKEY_CURRENT_USER\Software\Classes\MendixStudioWithEnv.mpr]
+; Type field in the document file properties (when this prog is the default)
+@="Mendix Project (with env)"
+;"FriendlyTypeName"="Overrides the @ default value above, only if formatted as an indirect resource string (e.g., @shell32.dll,-1234)."
+
+[HKEY_CURRENT_USER\Software\Classes\MendixStudioWithEnv.mpr\shell\open]
+;@="Sets the context menu verb text (e.g., &Open), which the \"Open with\" app picker ignores."
+;"FriendlyAppName"="overrides ApplicationName in Classes\\Xxx\\Application\\"
+;"Icon"="Ignored by the \"Open with\" app list when an \Application subkey exists."
+
+;[HKEY_CURRENT_USER\Software\Classes\MendixStudioWithEnv.mpr\DefaultIcon]
+;@="Represents the file's icon, not the application's icon."
+
+; Define the launch command
+[HKEY_CURRENT_USER\Software\Classes\MendixStudioWithEnv.mpr\shell\open\command]
+;@="\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File \"C:\\Program Files\\Misc\\EnvLauncher.ps1\" --env-file \"C:\\Users\\basin\\.config\\EnvLauncher.env\" -- \"C:\\Program Files\\Mendix\\Version Selector\\VersionSelector.exe\" \"/file:%1\""
+@=hex(2):22,00,43,00,3a,00,5c,00,57,00,69,00,6e,00,64,00,6f,00,77,\
+  00,73,00,5c,00,53,00,79,00,73,00,74,00,65,00,6d,00,33,00,32,00,5c,00,57,00,\
+  69,00,6e,00,64,00,6f,00,77,00,73,00,50,00,6f,00,77,00,65,00,72,00,53,00,68,\
+  00,65,00,6c,00,6c,00,5c,00,76,00,31,00,2e,00,30,00,5c,00,70,00,6f,00,77,00,\
+  65,00,72,00,73,00,68,00,65,00,6c,00,6c,00,2e,00,65,00,78,00,65,00,22,00,20,\
+  00,2d,00,4e,00,6f,00,50,00,72,00,6f,00,66,00,69,00,6c,00,65,00,20,00,2d,00,\
+  45,00,78,00,65,00,63,00,75,00,74,00,69,00,6f,00,6e,00,50,00,6f,00,6c,00,69,\
+  00,63,00,79,00,20,00,42,00,79,00,70,00,61,00,73,00,73,00,20,00,2d,00,46,00,\
+  69,00,6c,00,65,00,20,00,22,00,43,00,3a,00,5c,00,50,00,72,00,6f,00,67,00,72,\
+  00,61,00,6d,00,20,00,46,00,69,00,6c,00,65,00,73,00,5c,00,4d,00,69,00,73,00,\
+  63,00,5c,00,45,00,6e,00,76,00,4c,00,61,00,75,00,6e,00,63,00,68,00,65,00,72,\
+  00,2e,00,70,00,73,00,31,00,22,00,20,00,2d,00,2d,00,65,00,6e,00,76,00,2d,00,\
+  66,00,69,00,6c,00,65,00,20,00,22,00,25,00,55,00,53,00,45,00,52,00,50,00,52,\
+  00,4f,00,46,00,49,00,4c,00,45,00,25,00,5c,00,2e,00,63,00,6f,00,6e,00,66,00,\
+  69,00,67,00,5c,00,45,00,6e,00,76,00,4c,00,61,00,75,00,6e,00,63,00,68,00,65,\
+  00,72,00,2e,00,65,00,6e,00,76,00,22,00,20,00,2d,00,2d,00,20,00,22,00,43,00,\
+  3a,00,5c,00,50,00,72,00,6f,00,67,00,72,00,61,00,6d,00,20,00,46,00,69,00,6c,\
+  00,65,00,73,00,5c,00,4d,00,65,00,6e,00,64,00,69,00,78,00,5c,00,56,00,65,00,\
+  72,00,73,00,69,00,6f,00,6e,00,20,00,53,00,65,00,6c,00,65,00,63,00,74,00,6f,\
+  00,72,00,5c,00,56,00,65,00,72,00,73,00,69,00,6f,00,6e,00,53,00,65,00,6c,00,\
+  65,00,63,00,74,00,6f,00,72,00,2e,00,65,00,78,00,65,00,22,00,20,00,22,00,2f,\
+  00,66,00,69,00,6c,00,65,00,3a,00,25,00,31,00,22,00,00,00
+
+; Link the ProgID to .mpr
+[HKEY_CURRENT_USER\Software\Classes\.mpr\OpenWithProgids]
+"MendixStudioWithEnv.mpr"=hex(0):
+
+[HKEY_CURRENT_USER\Software\Classes\MendixStudioWithEnv.mpr\Application]
+"ApplicationName"="Mendix Studio with env"
+; icon shown in open-with dialog
+"ApplicationIcon"="\"C:\\Program Files\\Mendix\\Version Selector\\VersionSelector.exe\",0"
+
+; Suppress the application association notification
+;[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\ApplicationAssociationToasts]
+;"Applications\\MendixStudioWithEnv.mpr_.mpr"=dword:00000000
