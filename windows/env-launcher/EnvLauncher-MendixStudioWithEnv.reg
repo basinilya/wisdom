@@ -16,7 +16,7 @@ Windows Registry Editor Version 5.00
 
 ; Define the launch command
 [HKEY_CURRENT_USER\Software\Classes\MendixStudioWithEnv.mpr\shell\open\command]
-;@="\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File \"C:\\Program Files\\Misc\\EnvLauncher.ps1\" --env-file \"C:\\Users\\basin\\.config\\EnvLauncher.env\" -- \"C:\\Program Files\\Mendix\\Version Selector\\VersionSelector.exe\" \"/file:%1\""
+;@="\"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -ExecutionPolicy Bypass -File \"C:\\Program Files\\Misc\\EnvLauncher.ps1\" --env-file \"%USERPROFILE%\\.config\\EnvLauncher.env\" -- \"C:\\Program Files\\Mendix\\Version Selector\\VersionSelector.exe\" \"/file:%1\""
 @=hex(2):22,00,43,00,3a,00,5c,00,57,00,69,00,6e,00,64,00,6f,00,77,\
   00,73,00,5c,00,53,00,79,00,73,00,74,00,65,00,6d,00,33,00,32,00,5c,00,57,00,\
   69,00,6e,00,64,00,6f,00,77,00,73,00,50,00,6f,00,77,00,65,00,72,00,53,00,68,\
